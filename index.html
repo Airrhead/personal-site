@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yang Fang</title>
+  <title>Yang Fang | Computational Communication Researcher</title>
+  <meta name="description" content="Yang Fang studies computational communication, AI, gender, platforms, and public discourse through research and data storytelling." />
   <link rel="icon" href="images/lucky-Photoroom.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -439,26 +440,306 @@
       .f-inner { flex-direction: column; gap: 10px; text-align: center; }
       nav { gap: 18px; }
     }
+
+    /* V2: editorial research portfolio */
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f7fa;
+      --text: #102235;
+      --muted: #5d6a77;
+      --g900: #102235;
+      --g700: #174c78;
+      --g500: #2879b6;
+      --g400: #4f9ed2;
+      --g200: #c9dfee;
+      --g100: #e8f1f7;
+      --g50: #f4f8fb;
+      --border: #dce4ea;
+      --max: 1180px;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    body::before { display: none; }
+
+    .skip-link {
+      position: fixed;
+      left: 18px;
+      top: 12px;
+      z-index: 200;
+      padding: 9px 13px;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    a:focus-visible {
+      outline: 3px solid rgba(40,121,182,.34);
+      outline-offset: 4px;
+    }
+
+    header {
+      background: rgba(255,255,255,.92);
+      border-bottom-color: rgba(220,228,234,.78);
+    }
+
+    .h-inner { height: 68px; padding: 0 28px; }
+    .h-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: .94rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    nav { gap: 26px; }
+    nav a { font-size: .78rem; letter-spacing: -.01em; }
+
+    main { padding: 0 28px; }
+
+    .hero {
+      min-height: auto;
+      padding: 78px 0 66px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: clamp(44px, 7vw, 88px);
+    }
+
+    .hero-photo {
+      max-width: 260px;
+      border-radius: 24px;
+      background: var(--g100);
+      box-shadow: 0 28px 72px rgba(16,34,53,.1);
+    }
+
+    .hero-photo img { aspect-ratio: 3 / 4; }
+
+    .hero-sup {
+      display: inline-flex;
+      font-size: .72rem;
+      color: var(--g500);
+      margin-bottom: 20px;
+    }
+    .hero-sup::before { display: block; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.9rem, 5.2vw, 4.45rem);
+      line-height: 1.02;
+      letter-spacing: -.042em;
+      text-wrap: balance;
+    }
+    h1 em { color: var(--g700); font-weight: 400; }
+
+    .hero-statement {
+      max-width: 650px;
+      margin-bottom: 10px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      line-height: 1.28;
+      letter-spacing: -.018em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .hero-statement em { color: var(--g700); }
+
+    .hero-sub {
+      max-width: 540px;
+      margin-bottom: 30px;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .pill {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-width: 1px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--text);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .pill:hover { transform: translateY(-2px); }
+    .pill:active { transform: translateY(0) scale(.98); }
+
+    .profile-strip {
+      display: grid;
+      grid-template-columns: .8fr 1fr 1fr;
+      gap: 34px;
+      padding: 26px 0 34px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-strip div { display: grid; gap: 5px; }
+    .profile-strip strong {
+      font-size: .68rem;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--g700);
+    }
+    .profile-strip span { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+    section { padding: 94px 0; }
+    .s-label {
+      margin-bottom: 28px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -.035em;
+      text-transform: none;
+      color: var(--text);
+    }
+
+    #work .proj-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, .85fr);
+      grid-template-rows: repeat(2, minmax(255px, auto));
+      gap: 18px;
+    }
+    #work .proj {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    #work .proj:first-child {
+      grid-row: 1 / 3;
+      border: 0;
+    }
+    #work .proj::before { display: none; }
+    #work .proj-thumb {
+      width: 100%;
+      height: 210px;
+      border-radius: 0;
+      background: #eaf0f4;
+    }
+    #work .proj:first-child .proj-thumb { height: 380px; }
+    #work .proj-body { padding: 24px; justify-content: flex-start; }
+    #work .proj:first-child .proj-body { padding: 30px; }
+    #work .proj-title { font-size: 1.25rem; }
+    #work .proj:first-child .proj-title { font-size: 1.75rem; }
+    #work .proj-desc { display: none; }
+    #work .proj:first-child .proj-desc { display: block; }
+    #work .proj:hover { background: var(--g100); }
+    #work .proj:hover .thumb-img { transform: scale(1.025); }
+
+    .proj-list { display: block; }
+    section:not(#work) .proj {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 34px;
+      padding: 28px 0;
+      transition: transform .25s ease;
+    }
+    section:not(#work) .proj:hover { transform: translateX(6px); }
+    section:not(#work) .proj::before { display: none; }
+    section:not(#work) .proj-thumb {
+      width: 220px;
+      height: 150px;
+      border-radius: 4px;
+      background: var(--surface);
+    }
+
+    .proj-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      text-wrap: pretty;
+    }
+    .proj-desc { max-width: 72ch; }
+    .proj-tag {
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: transparent;
+      border: 1px solid var(--g200);
+    }
+
+    .proj-thumb .nca-cover { object-fit: cover; object-position: center; }
+
+    footer { background: #fff; }
+    .f-inner { padding: 34px 28px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .h-inner, main, .f-inner { padding-left: 22px; padding-right: 22px; }
+      .h-inner { height: auto; min-height: 64px; align-items: flex-start; padding-top: 18px; padding-bottom: 16px; }
+      nav { max-width: 66%; gap: 10px 18px; justify-content: flex-end; flex-wrap: wrap; }
+      .hero { min-height: auto; padding: 58px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr 220px; gap: 40px; }
+      .hero-photo { max-width: 220px; box-shadow: 14px 16px 0 var(--g100); }
+      h1 { font-size: clamp(2.7rem, 8vw, 3.8rem); }
+      .profile-strip { grid-template-columns: 1fr 1fr; }
+      .profile-strip div:first-child { grid-column: 1 / -1; }
+      #work .proj-list { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      #work .proj:first-child { grid-column: 1 / -1; grid-row: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .h-inner { align-items: center; }
+      nav { max-width: none; gap: 14px; }
+      nav a:nth-child(2), nav a:nth-child(4) { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo { order: -1; max-width: 150px; margin: 0 0 10px; }
+      h1 { font-size: clamp(2.8rem, 14vw, 3.65rem); }
+      .profile-strip { grid-template-columns: 1fr; gap: 22px; }
+      .profile-strip div:first-child { grid-column: auto; }
+      section { padding: 72px 0; }
+      #work .proj-list { grid-template-columns: 1fr; }
+      #work .proj:first-child { grid-column: auto; }
+      #work .proj:first-child .proj-thumb, #work .proj-thumb { height: 220px; }
+      #work .proj-desc { display: none; }
+      section:not(#work) .proj { grid-template-columns: 88px minmax(0, 1fr); gap: 18px; }
+      section:not(#work) .proj-thumb { width: 88px; height: 108px; }
+      .proj-desc { display: none; }
+      .f-inner { align-items: flex-start; text-align: left; }
+      .f-links { flex-wrap: wrap; gap: 10px 16px; }
+    }
   </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <!-- ─── Header ─── -->
 <header>
   <div class="h-inner">
-    <a href="#" class="h-name">Yang Fang</a>
+    <a href="#main-content" class="h-name">Yang Fang</a>
     <nav>
-      <a href="#work">Data Journalism</a>
-      <a href="#conference-papers">Conference Papers</a>
+      <a href="#work">Selected work</a>
+      <a href="#conference-papers">Papers</a>
       <a href="#publications">Publications</a>
-      <a href="#other-works">Other Works</a>
+      <a href="#other-works">More</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <!-- ─── Main ─── -->
-<main>
+<main id="main-content">
 
   <!-- Hero -->
   <div class="hero">
@@ -466,11 +747,9 @@
       <div>
         <p class="hero-sup">Portfolio</p>
         <h1>Yang <em>Fang</em></h1>
+        <p class="hero-statement">I study how <em>people, platforms, and AI</em> shape public life.</p>
         <p class="hero-sub">
-          Question-led. Method-driven. <br>
-          Research Focus on computational communication, social science of AI & AI for social science, gender studies and data visualization.<br>
-          M.A. in <strong>Journalism & Communication at Fudan University</strong>.
-          <span class="nowrap">B.A. in <strong>Data Journalism at Communication University of China</strong>.</span>
+          I use computational methods and data storytelling to study AI, gender, platforms, and public discourse.
         </p>
         <div class="hero-links">
       <a href="mailto:24210130014@m.fudan.edu.cn" class="pill">
@@ -491,10 +770,26 @@
     <img src="images/3.jpeg" alt="Yang Fang profile photo" />
   </div>
 </div>
+</div>
+
+  <div class="profile-strip" aria-label="Education and research profile">
+    <div>
+      <strong>Based at</strong>
+      <span>Fudan University, Shanghai</span>
+    </div>
+    <div>
+      <strong>Current study</strong>
+      <span>M.A. in Journalism &amp; Communication</span>
+    </div>
+    <div>
+      <strong>Background</strong>
+      <span>B.A. in Data Journalism, Communication University of China</span>
+    </div>
+  </div>
 
   <!-- Work -->
   <section id="work">
-    <p class="s-label">Data Journalism</p>
+    <h2 class="s-label">Selected data journalism</h2>
     <div class="proj-list">
 
       <a href="https://readymag.website/u592388364/211QZ/" class="proj" target="_blank" rel="noopener">
@@ -508,7 +803,7 @@
           </div>
           <h3 class="proj-title">Anxiety and Hope: Women's IVF Journeys Through Data and Stories</h3>
           <p class="proj-desc">
-            Inside the IVF cycle, data meets lived experience. This project documents what women endure—physically and emotionally—while trying to become mothers, revealing both the anxiety that defines this journey and the hope, solidarity, and female strength that sustains it.</p>
+            Inside the IVF cycle, data meets lived experience. This project documents what women endure physically and emotionally while trying to become mothers, revealing both the anxiety that defines this journey and the hope, solidarity, and female strength that sustains it.</p>
           <p class="proj-award">Longlisted for the 2022 China Data Content Annual Case Collection; Semi-finalist, 2022 China Data Journalism Competition.</p>
         </div>
       </a>
@@ -524,7 +819,7 @@
           </div>
             <h3 class="proj-title">Indie Dreams, Real Struggles: Inside Game Development Reality</h3>
             <p class="proj-desc">
-              While China's indie game developers dream of the next breakthrough hit, most face brutal economic realities. This investigation uses data and storytelling to expose the gap between indie gaming ambitions and the financial struggles that define the scene—revealing who these creators are, how they fund their dreams, and why they persist anyway.</p>
+              While China's indie game developers dream of the next breakthrough hit, most face brutal economic realities. This investigation uses data and storytelling to expose the gap between indie gaming ambitions and the financial struggles that define the scene, revealing who these creators are, how they fund their dreams, and why they persist anyway.</p>
             <p class="proj-award">Excellence Award, 2023 China Data Journalism Competition.</p>
         </div>
       </a>
@@ -549,7 +844,7 @@
   </section>
 
   <section id="conference-papers">
-    <p class="s-label">Conference Papers</p>
+    <h2 class="s-label">Conference papers</h2>
     <div class="proj-list">
 
       <div class="proj">
@@ -558,7 +853,7 @@
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-date">Jan – Feb 2023</span>
+            <span class="proj-date">Jan - Feb 2023</span>
             <span class="proj-tag">Independent Research</span>
             <span class="proj-tag">IAMCR 2023</span>
             <span class="proj-tag">Gender and Communication</span>
@@ -579,7 +874,7 @@
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-date">Oct 2025 – Nov 2025</span>
+            <span class="proj-date">Oct 2025 - Nov 2025</span>
             <span class="proj-tag">Independent Research</span>
             <span class="proj-tag">ICA 2026</span>
             <span class="proj-tag">Political Communication</span>
@@ -594,11 +889,30 @@
         </div>
       </div>
 
+      <div class="proj">
+        <div class="proj-thumb">
+          <img class="thumb-img nca-cover" src="images/nca-stamps-cover.png" alt="Editorial collage of 1960 Soviet Olympic and architecture postage stamps" />
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta">
+            <span class="proj-date">2026</span>
+            <span class="proj-tag">Independent Research</span>
+            <span class="proj-tag">NCA</span>
+            <span class="proj-tag">Computational Aesthetics</span>
+          </div>
+          <h3 class="proj-title">Ruling in Miniature: Computational Aesthetics and Visual Propaganda in 1960 Soviet Postage Stamps</h3>
+          <p class="proj-desc">
+            A study of 126 Soviet stamps and a comparative corpus of 66 Chinese stamps. It combines content coding, computational aesthetic features, and visual rhetorical analysis to examine how political meaning and visual style circulated across the socialist bloc.
+          </p>
+          <p class="proj-award">Accepted for presentation at the National Communication Association Annual Convention.</p>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <section id="publications">
-    <p class="s-label">Publications</p>
+    <h2 class="s-label">Publications</h2>
     <div class="proj-list">
 
       <a href="llm-intl-communication-2025.pdf" class="proj" target="_blank" rel="noopener">
@@ -607,14 +921,14 @@
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-date">Jan – Mar 2025</span>
+            <span class="proj-date">Jan - Mar 2025</span>
             <span class="proj-tag">Systematic Review</span>
             <span class="proj-tag">Co-author</span>
             <span class="proj-tag">Computational Communication</span>
           </div>
           <h3 class="proj-title">Computational International Communication in the LLM Era: Advances and Prospects</h3>
           <p class="proj-desc">
-            A systematic review of 54 studies on LLMs in international communication research. Proposes a four-paradigm typology — model as object vs. method × comparative vs. flow perspectives — and identifies persistent Western-centrism in cultural and political analysis, calling for more explanatory research and greater transparency in model parameter settings and prompt design.
+            A systematic review of 54 studies on LLMs in international communication research. It proposes a four-paradigm typology: model as object vs. method × comparative vs. flow perspectives. It also identifies persistent Western-centrism in cultural and political analysis, calling for more explanatory research and greater transparency in model parameter settings and prompt design.
           </p>
           <p class="proj-award">Published in International Communications. Funded by the National Social Science Fund of China (NSSFC) Talent Program.</p>
         </div>
@@ -624,7 +938,7 @@
   </section>
 
   <section id="other-works">
-    <p class="s-label">Other Works</p>
+    <h2 class="s-label">Other work</h2>
     <div class="proj-list">
 
       <div class="proj">
@@ -633,7 +947,7 @@
         </div>
         <div class="proj-body">
           <div class="proj-meta">
-            <span class="proj-date">Mar – May 2023</span>
+            <span class="proj-date">Mar - May 2023</span>
             <span class="proj-tag">Survey Design</span>
             <span class="proj-tag">Statistical Analysis</span>
             <span class="proj-tag">Market Research</span>
@@ -656,7 +970,7 @@
     <div class="f-links">
       <a href="mailto:24210130014@m.fudan.edu.cn" target="_blank" rel="noopener">24210130014@m.fudan.edu.cn</a>
       <a href="https://github.com/airrhead" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/yang-fang-com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/yang-fang-13843a339/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </footer>
