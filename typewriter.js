@@ -10,7 +10,7 @@
     { lang: 'fr', text: 'Bonjour, je m’appelle Yang Fang !' },
     { lang: 'de-AT', text: 'Servus, ich heiße Yang Fang!' }
     { lang: 'nl', text: 'Hoi, ik heet Yang Fang!' },
-    { lang: 'es', text: '¡Hola, me llamo Yang Fang!' },
+    { lang: 'es', text: '¡Hola, me llamo Yang Fang!' }
     
   
   ];
