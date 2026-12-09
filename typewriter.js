@@ -6,9 +6,9 @@
   const fallback = heading.getAttribute('aria-label');
   const greetings = [
     { lang: 'en', text: 'Hiii, my name is Yang Fang!' },
-    { lang: 'zh-CN', text: '你好，我的名字是方扬。' },
-    { lang: 'fr', text: 'Bonjour, je m’appelle Yang Fang !' },
-    { lang: 'de-AT', text: 'Servus, ich heiße Yang Fang!' }
+    { lang: 'zh-CN', text: '你好，我是方扬。' },
+    { lang: 'fr', text: 'Bonjour, je m’appelle Yang Fang!' },
+    { lang: 'de-AT', text: 'Servus, ich heiße Yang Fang!' },
     { lang: 'nl', text: 'Hoi, ik heet Yang Fang!' },
     { lang: 'es', text: '¡Hola, me llamo Yang Fang!' }
     
